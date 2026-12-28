@@ -6,3 +6,15 @@ $system_status = [
  'status' => 'success',
  'course' => 'DFP40443 Full Stack Web Development',
  'server' => [
+    software => $_SERVER['SERVER_SOFTWARE'] ?? 'Tidak diketahui',
+    'php'    => phpversion,
+    'protocol' => $_SERVER['SERVER_PROTOCOL'] ?? 'HTTP/1.1',
+    'method' => $_SERVER['REQUEST_METHOD'] ?? 'GET',
+
+ ],
+ 'message' => 'Persekitaran pembangunan sedia digunakan.',
+ 'time' => date('d/m/Y H:i:s'),
+
+];
+http_response_code(200);
+echo json_encode($system_status, JSON_PRETTY_PRINT |  JSON_UNESCAPED_SLASHES);
